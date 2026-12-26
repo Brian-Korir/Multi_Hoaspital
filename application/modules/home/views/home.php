@@ -34,29 +34,75 @@
                     </div>
                 </div>
                 <div class="col-sm-6 address-text">
-
-                    <?php if ($this->ion_auth->in_group('admin')): ?>
-                        <div class="d-flex justify-content-end">
-                            <a href="finance/addPaymentView" class="btn btn-primary btn-sm mr-1 mr-sm-2 px-3 py-1">
-                                <i class="fa fa-plus mr-1"></i> <?php echo lang('new_invoice'); ?>
-                            </a>
-                            <a href="patient/addNewView" class="btn btn-success btn-sm mr-1 mr-sm-2 px-3 py-1">
-                                <i class="fa fa-plus mr-1"></i> <?php echo lang('add_patient'); ?>
-                            </a>
-                        </div>
-                    <?php endif; ?>
-
-
+                    <div class="dashboard-date" aria-label="<?php echo date('l, F j, Y'); ?>">
+                        <i class="far fa-calendar-alt" aria-hidden="true"></i>
+                        <span><?php echo date('l, F j, Y'); ?></span>
+                    </div>
                 </div>
             </div>
         </div>
     </section>
 
-
-
-
     <section class="content">
         <div class="container-fluid">
+            <?php if ($this->ion_auth->in_group('admin')): ?>
+                <section class="dashboard-quick-actions" aria-labelledby="dashboard-quick-actions-title">
+                    <div class="dashboard-quick-actions-heading">
+                        <div>
+                            <h2 id="dashboard-quick-actions-title"><?php echo lang('quick_actions'); ?></h2>
+                            <p><?php echo lang('quick_actions_description'); ?></p>
+                        </div>
+                    </div>
+                    <div class="dashboard-quick-actions-list">
+                        <?php if (in_array('patient', $this->modules)): ?>
+                            <a class="dashboard-quick-action" href="patient/addNewView">
+                                <span class="dashboard-quick-action-icon dashboard-quick-action-icon-success" aria-hidden="true">
+                                    <i class="fas fa-user-plus"></i>
+                                </span>
+                                <span>
+                                    <strong><?php echo lang('add_patient'); ?></strong>
+                                    <small><?php echo lang('patients'); ?></small>
+                                </span>
+                                <i class="fas fa-chevron-right dashboard-quick-action-arrow" aria-hidden="true"></i>
+                            </a>
+                        <?php endif; ?>
+                        <?php if (in_array('appointment', $this->modules)): ?>
+                            <a class="dashboard-quick-action" href="appointment/addNewView">
+                                <span class="dashboard-quick-action-icon dashboard-quick-action-icon-primary" aria-hidden="true">
+                                    <i class="fas fa-calendar-plus"></i>
+                                </span>
+                                <span>
+                                    <strong><?php echo lang('add_new'); ?> <?php echo lang('appointment'); ?></strong>
+                                    <small><?php echo lang('appointment'); ?></small>
+                                </span>
+                                <i class="fas fa-chevron-right dashboard-quick-action-arrow" aria-hidden="true"></i>
+                            </a>
+                        <?php endif; ?>
+                        <?php if (in_array('finance', $this->modules)): ?>
+                            <a class="dashboard-quick-action" href="finance/addPaymentView">
+                                <span class="dashboard-quick-action-icon dashboard-quick-action-icon-warning" aria-hidden="true">
+                                    <i class="fas fa-file-invoice-dollar"></i>
+                                </span>
+                                <span>
+                                    <strong><?php echo lang('new_invoice'); ?></strong>
+                                    <small><?php echo lang('finance'); ?></small>
+                                </span>
+                                <i class="fas fa-chevron-right dashboard-quick-action-arrow" aria-hidden="true"></i>
+                            </a>
+                            <a class="dashboard-quick-action" href="finance/payment">
+                                <span class="dashboard-quick-action-icon dashboard-quick-action-icon-info" aria-hidden="true">
+                                    <i class="fas fa-wallet"></i>
+                                </span>
+                                <span>
+                                    <strong><?php echo lang('view_payments'); ?></strong>
+                                    <small><?php echo lang('payment'); ?></small>
+                                </span>
+                                <i class="fas fa-chevron-right dashboard-quick-action-arrow" aria-hidden="true"></i>
+                            </a>
+                        <?php endif; ?>
+                    </div>
+                </section>
+            <?php endif; ?>
             <div class="row">
                 <div class="<?php if ($this->ion_auth->in_group(array('admin'))) {
                                 echo 'col-md-6 col-lg-6 col-12';
