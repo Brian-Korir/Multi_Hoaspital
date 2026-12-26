@@ -407,54 +407,78 @@ $title = explode(' ', $settings->title);
             </div>
 
             <!-- Features Grid -->
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-4 lg:gap-5">
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 lg:gap-6">
                 <!-- Feature 1 -->
-                <div class="group relative bg-white rounded-xl p-5 shadow-md hover:shadow-lg transform hover:-translate-y-0.5 transition-all duration-300">
-                    <div class="absolute top-0 left-0 w-full h-0.5 bg-gradient-to-r from-indigo-500 to-purple-500 rounded-t-xl"></div>
-                    <div class="mb-4 inline-block">
-                        <div class="w-12 h-12 bg-indigo-100 rounded-xl flex items-center justify-center group-hover:bg-indigo-200 transition-colors duration-300">
-                            <img src="new-fnt/assets/images/1.svg" class="w-7 h-7 transform group-hover:scale-110 transition-transform duration-300" alt="" />
-                        </div>
+                <article class="group h-full flex flex-col overflow-hidden bg-white rounded-2xl shadow-md hover:shadow-xl transform hover:-translate-y-1 transition-all duration-300 motion-reduce:transform-none">
+                    <div class="aspect-[16/10] w-full overflow-hidden bg-indigo-50 border-b border-indigo-100">
+                        <img src="<?php echo !empty($settings->partner_image_1) ? htmlspecialchars($settings->partner_image_1, ENT_QUOTES, 'UTF-8') : 'new-fnt/assets/images/module-1.jpg'; ?>"
+                             alt="<?php echo htmlspecialchars($settings->section_title_1, ENT_QUOTES, 'UTF-8'); ?>"
+                             width="640"
+                             height="400"
+                             loading="lazy"
+                             decoding="async"
+                             class="w-full h-full object-contain p-3 group-hover:scale-[1.03] transition-transform duration-500 motion-reduce:transform-none" />
                     </div>
-                    <h3 class="text-lg font-bold text-gray-900 mb-2 group-hover:text-indigo-600 transition-colors duration-300">
-              <?php echo $settings->section_title_1; ?>
-            </h3>
-                    <p class="text-gray-600 text-sm leading-relaxed group-hover:text-gray-700 transition-colors duration-300">
-              <?php echo $settings->section_description_1; ?>
-            </p>
-          </div>
+                    <div class="p-5 sm:p-6 flex-1">
+                        <span class="inline-flex items-center px-2.5 py-1 mb-3 rounded-full text-xs font-bold text-indigo-700 bg-indigo-100">
+                            <?php echo lang('features'); ?> 01
+                        </span>
+                        <h3 class="text-lg sm:text-xl font-bold text-gray-900 mb-2 group-hover:text-indigo-600 transition-colors duration-300">
+                            <?php echo $settings->section_title_1; ?>
+                        </h3>
+                        <p class="text-gray-600 text-sm leading-relaxed">
+                            <?php echo $settings->section_description_1; ?>
+                        </p>
+                    </div>
+                </article>
 
                 <!-- Feature 2 -->
-                <div class="group relative bg-white rounded-xl p-5 shadow-md hover:shadow-lg transform hover:-translate-y-0.5 transition-all duration-300">
-                    <div class="absolute top-0 left-0 w-full h-0.5 bg-gradient-to-r from-green-500 to-emerald-500 rounded-t-xl"></div>
-                    <div class="mb-4 inline-block">
-                        <div class="w-12 h-12 bg-green-100 rounded-xl flex items-center justify-center group-hover:bg-green-200 transition-colors duration-300">
-                            <img src="new-fnt/assets/images/support.svg" class="w-7 h-7 transform group-hover:scale-110 transition-transform duration-300" alt="" />
-            </div>
+                <article class="group h-full flex flex-col overflow-hidden bg-white rounded-2xl shadow-md hover:shadow-xl transform hover:-translate-y-1 transition-all duration-300 motion-reduce:transform-none">
+                    <div class="aspect-[16/10] w-full overflow-hidden bg-green-50 border-b border-green-100">
+                        <img src="<?php echo !empty($settings->partner_image_2) ? htmlspecialchars($settings->partner_image_2, ENT_QUOTES, 'UTF-8') : 'new-fnt/assets/images/module-2.jpg'; ?>"
+                             alt="<?php echo htmlspecialchars($settings->section_title_2, ENT_QUOTES, 'UTF-8'); ?>"
+                             width="640"
+                             height="400"
+                             loading="lazy"
+                             decoding="async"
+                             class="w-full h-full object-contain p-3 group-hover:scale-[1.03] transition-transform duration-500 motion-reduce:transform-none" />
                     </div>
-                    <h3 class="text-lg font-bold text-gray-900 mb-2 group-hover:text-green-600 transition-colors duration-300">
-              <?php echo $settings->section_title_2; ?>
-            </h3>
-                    <p class="text-gray-600 text-sm leading-relaxed group-hover:text-gray-700 transition-colors duration-300">
-              <?php echo $settings->section_description_2; ?>
-            </p>
-          </div>
+                    <div class="p-5 sm:p-6 flex-1">
+                        <span class="inline-flex items-center px-2.5 py-1 mb-3 rounded-full text-xs font-bold text-green-700 bg-green-100">
+                            <?php echo lang('features'); ?> 02
+                        </span>
+                        <h3 class="text-lg sm:text-xl font-bold text-gray-900 mb-2 group-hover:text-green-600 transition-colors duration-300">
+                            <?php echo $settings->section_title_2; ?>
+                        </h3>
+                        <p class="text-gray-600 text-sm leading-relaxed">
+                            <?php echo $settings->section_description_2; ?>
+                        </p>
+                    </div>
+                </article>
 
                 <!-- Feature 3 -->
-                <div class="group relative bg-white rounded-xl p-5 shadow-md hover:shadow-lg transform hover:-translate-y-0.5 transition-all duration-300">
-                    <div class="absolute top-0 left-0 w-full h-0.5 bg-gradient-to-r from-purple-500 to-pink-500 rounded-t-xl"></div>
-                    <div class="mb-4 inline-block">
-                        <div class="w-12 h-12 bg-purple-100 rounded-xl flex items-center justify-center group-hover:bg-purple-200 transition-colors duration-300">
-                            <img src="new-fnt/assets/images/health.svg" class="w-7 h-7 transform group-hover:scale-110 transition-transform duration-300" alt="" />
-            </div>
+                <article class="group h-full flex flex-col overflow-hidden bg-white rounded-2xl shadow-md hover:shadow-xl transform hover:-translate-y-1 transition-all duration-300 motion-reduce:transform-none sm:col-span-2 lg:col-span-1">
+                    <div class="aspect-[16/10] w-full overflow-hidden bg-purple-50 border-b border-purple-100">
+                        <img src="<?php echo !empty($settings->partner_image_3) ? htmlspecialchars($settings->partner_image_3, ENT_QUOTES, 'UTF-8') : 'new-fnt/assets/images/module-3.jpg'; ?>"
+                             alt="<?php echo htmlspecialchars($settings->section_title_3, ENT_QUOTES, 'UTF-8'); ?>"
+                             width="640"
+                             height="400"
+                             loading="lazy"
+                             decoding="async"
+                             class="w-full h-full object-contain p-3 group-hover:scale-[1.03] transition-transform duration-500 motion-reduce:transform-none" />
                     </div>
-                    <h3 class="text-lg font-bold text-gray-900 mb-2 group-hover:text-purple-600 transition-colors duration-300">
-              <?php echo $settings->section_title_3; ?>
-            </h3>
-                    <p class="text-gray-600 text-sm leading-relaxed group-hover:text-gray-700 transition-colors duration-300">
-              <?php echo $settings->section_description_3; ?>
-            </p>
-          </div>
+                    <div class="p-5 sm:p-6 flex-1">
+                        <span class="inline-flex items-center px-2.5 py-1 mb-3 rounded-full text-xs font-bold text-purple-700 bg-purple-100">
+                            <?php echo lang('features'); ?> 03
+                        </span>
+                        <h3 class="text-lg sm:text-xl font-bold text-gray-900 mb-2 group-hover:text-purple-600 transition-colors duration-300">
+                            <?php echo $settings->section_title_3; ?>
+                        </h3>
+                        <p class="text-gray-600 text-sm leading-relaxed">
+                            <?php echo $settings->section_description_3; ?>
+                        </p>
+                    </div>
+                </article>
         </div>
 
             <!-- Stats Section -->
